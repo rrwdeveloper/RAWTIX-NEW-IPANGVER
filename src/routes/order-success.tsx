@@ -452,7 +452,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                   </div>
                   <p className="text-xs text-muted-foreground pt-1">
                     {activeTab === "international"
-                      ? "Akun Resmi DOKU Visa Card & Global e-Wallet (Mancanegara / Luar Negeri)"
+                      ? "Akun Resmi Kartu Visa (Mancanegara / Luar Negeri)"
                       : "Akun Pembayaran Resmi DOKU e-Wallet & Virtual Account (Lokal Indonesia)"}
                   </p>
                 </div>
@@ -632,10 +632,10 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                   </div>
                 )}
 
-                {/* ===================== OPSI 3: MANCANEGARA / INTERNASIONAL (VISA CARD & DOKU WALLET) ===================== */}
+                {/* ===================== OPSI 3: MANCANEGARA / INTERNASIONAL (VISA CARD) ===================== */}
                 {activeTab === "international" && (
                   <div className="space-y-6">
-                    {/* Visual Kartu Visa Card DOKU */}
+                    {/* Visual Kartu Visa Card */}
                     <div className="relative overflow-hidden rounded-xl p-6 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-950 text-white shadow-xl border border-blue-400/30">
                       {/* Background decorative circles */}
                       <div className="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-white/5 pointer-events-none" />
@@ -649,7 +649,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                               CHIP
                             </div>
                             <span className="text-xs uppercase tracking-[0.2em] font-medium text-blue-200">
-                              DOKU Visa Card
+                              Visa Card
                             </span>
                           </div>
                           <span className="font-heading font-black italic tracking-wider text-xl sm:text-2xl text-white">
@@ -687,23 +687,20 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                           </div>
                         </div>
 
-                        {/* Cardholder & Expiry Row */}
+                        {/* Cardholder Details */}
                         <div className="flex items-end justify-between text-xs pt-2 border-t border-white/15">
                           <div>
                             <p className="text-[9px] uppercase tracking-wider text-blue-200/80">
-                              Cardholder Name
+                              Cardholder Name / Beneficiary
                             </p>
                             <p className="font-semibold tracking-wide uppercase text-[12px] sm:text-xs">
                               Muhammad Naufal Hanif Saputra
                             </p>
                           </div>
                           <div className="text-right">
-                            <p className="text-[9px] uppercase tracking-wider text-blue-200/80">
-                              DOKU Wallet ID
-                            </p>
-                            <p className="font-mono font-bold tracking-wider text-amber-300">
-                              1002007563
-                            </p>
+                            <span className="text-[9px] uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded border border-emerald-400/30 font-medium">
+                              Verified Visa
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -713,7 +710,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                     <div className="bg-background border border-border p-4 rounded-lg space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
-                          Rincian Data Penerima Internasional (International Recipient)
+                          Rincian Penerima Pembayaran Internasional (Visa)
                         </span>
                         <span className="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase font-medium">
                           Active &amp; Verified
@@ -740,29 +737,10 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                           </div>
                         </div>
 
-                        {/* DOKU e-Wallet ID */}
-                        <div className="p-3 bg-secondary/30 rounded border border-border/70 space-y-1">
-                          <span className="text-muted-foreground text-[10px] uppercase block">DOKU Wallet ID</span>
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono font-bold text-sm sm:text-base text-foreground">1002007563</span>
-                            <button
-                              type="button"
-                              onClick={() => handleCopy("1002007563", "doku-intl-id")}
-                              className="text-xs text-muted-foreground hover:text-foreground p-1"
-                            >
-                              {copiedKey === "doku-intl-id" ? (
-                                <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />
-                              ) : (
-                                <Copy className="w-3.5 h-3.5" />
-                              )}
-                            </button>
-                          </div>
-                        </div>
-
                         {/* Beneficiary Name */}
-                        <div className="p-3 bg-secondary/30 rounded border border-border/70 space-y-1 sm:col-span-2">
+                        <div className="p-3 bg-secondary/30 rounded border border-border/70 space-y-1">
                           <span className="text-muted-foreground text-[10px] uppercase block">Nama Pemilik Akun / Beneficiary</span>
-                          <span className="font-medium text-foreground block">Muhammad Naufal Hanif Saputra</span>
+                          <span className="font-medium text-foreground block truncate">Muhammad Naufal Hanif Saputra</span>
                         </div>
                       </div>
                     </div>
@@ -771,17 +749,17 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                     <div className="bg-secondary/20 border border-border/80 p-4 rounded-lg space-y-3 text-left">
                       <div className="flex items-center gap-2 text-foreground font-semibold text-xs uppercase tracking-wide">
                         <Globe className="w-4 h-4 text-blue-400" />
-                        <span>Panduan Pembayaran Pembeli Internasional:</span>
+                        <span>Panduan Pembayaran Internasional (Direct Visa):</span>
                       </div>
                       <ol className="text-xs text-muted-foreground space-y-2 list-decimal list-inside leading-relaxed">
                         <li>
-                          <strong>Visa Direct / Card-to-Card Transfer:</strong> Pembeli mancanegara dapat mengirim pembayaran langsung ke nomor kartu Visa <strong className="text-foreground">4617 0060 2727 6777</strong> (Nama: <strong className="text-foreground">Muhammad Naufal Hanif Saputra</strong>) menggunakan fasilitas transfer kartu / remittance di bank asal mereka.
+                          <strong>Visa Direct / Card-to-Card Transfer:</strong> Pembeli dari luar negeri dapat langsung mengirim pembayaran ke nomor kartu Visa <strong className="text-foreground">4617 0060 2727 6777</strong> atas nama <strong className="text-foreground">Muhammad Naufal Hanif Saputra</strong> melalui layanan transfer ke kartu Visa / remittance di mobile banking atau bank lokal masing-masing negara.
                         </li>
                         <li>
-                          <strong>DOKU Global e-Wallet:</strong> Bagi pengguna e-Wallet DOKU internasional atau mitra jaringan DOKU, transfer dapat dikirim langsung ke DOKU ID <strong className="text-foreground">1002007563</strong>.
+                          <strong>Jumlah Tagihan Tepat:</strong> Pastikan nominal transfer sesuai dengan total tagihan pesanan: <strong className="text-foreground">{formatPrice(orderData?.total || 0)}</strong>.
                         </li>
                         <li>
-                          <strong>Konfirmasi Pembayaran:</strong> Setelah menyelesaikan pembayaran, silakan simpan dan unggah bukti transfer/struk melalui form di bawah ini agar pesanan Anda dapat langsung kami proses.
+                          <strong>Unggah Bukti Pembayaran:</strong> Setelah transfer berhasil, unggah resi/tangkapan layar bukti pembayaran melalui form di bawah ini agar pesanan Anda dapat langsung kami proses dan kirim.
                         </li>
                       </ol>
                     </div>
