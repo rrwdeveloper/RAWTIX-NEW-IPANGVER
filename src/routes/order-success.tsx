@@ -29,6 +29,8 @@ import {
   ShieldCheck,
   ImageIcon,
   Globe,
+  ArrowUpRight,
+  Building2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { saveOrderToHistory, updateStoredOrderStatus } from "@/lib/orderStorage";
@@ -452,7 +454,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                   </div>
                   <p className="text-xs text-muted-foreground pt-1">
                     {activeTab === "international"
-                      ? "Akun Resmi Kartu Visa (Mancanegara / Luar Negeri)"
+                      ? "Bank Mandiri — Transfer Internasional via Wise (Mancanegara / Luar Negeri)"
                       : "Akun Pembayaran Resmi DOKU e-Wallet & Virtual Account (Lokal Indonesia)"}
                   </p>
                 </div>
@@ -493,7 +495,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                     }`}
                   >
                     <Globe className="w-4 h-4 shrink-0" />
-                    <span>Mancanegara (Visa)</span>
+                    <span>Mancanegara (Wise)</span>
                   </button>
                 </div>
 
@@ -632,103 +634,133 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                   </div>
                 )}
 
-                {/* ===================== OPSI 3: MANCANEGARA / INTERNASIONAL (VISA CARD) ===================== */}
+                {/* ===================== OPSI 3: MANCANEGARA / INTERNASIONAL (WISE -> BANK MANDIRI) ===================== */}
                 {activeTab === "international" && (
                   <div className="space-y-6">
-                    {/* Visual Kartu Visa Card - Responsif HP & Layar Lebar */}
-                    <div className="relative overflow-hidden rounded-xl p-4 sm:p-6 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-950 text-white shadow-xl border border-blue-400/30">
-                      {/* Background decorative circles */}
-                      <div className="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-white/5 pointer-events-none" />
-                      <div className="absolute -left-6 -top-6 w-28 h-28 rounded-full bg-blue-400/10 pointer-events-none" />
+                    {/* Visual Card Bank Mandiri Resmi */}
+                    <div className="relative overflow-hidden rounded-xl p-5 sm:p-6 bg-gradient-to-br from-[#0c2340] via-[#003b70] to-[#005a9c] text-white shadow-xl border border-sky-400/30">
+                      <div className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-amber-400/10 pointer-events-none" />
+                      <div className="absolute -left-6 -top-6 w-28 h-28 rounded-full bg-white/5 pointer-events-none" />
 
-                      <div className="relative z-10 flex flex-col justify-between min-h-[190px] sm:h-52 space-y-4 sm:space-y-0">
-                        {/* Top Card Row */}
+                      <div className="relative z-10 flex flex-col justify-between min-h-[190px] space-y-4">
+                        {/* Header Kartu Bank Mandiri */}
                         <div className="flex items-start justify-between">
-                          <div className="flex items-center gap-2">
-                            <div className="w-8 h-6 rounded bg-amber-400/80 flex items-center justify-center text-[10px] font-bold text-amber-950 font-mono">
-                              CHIP
-                            </div>
-                            <span className="text-[11px] sm:text-xs uppercase tracking-[0.2em] font-medium text-blue-200">
-                              Visa Card
+                          <div className="space-y-0.5">
+                            <span className="text-[10px] uppercase tracking-[0.25em] font-medium text-amber-300">
+                              Official Bank Account
                             </span>
+                            <h4 className="font-heading font-bold text-lg sm:text-xl text-white tracking-wide flex items-center gap-2">
+                              <Building2 className="w-5 h-5 text-amber-400" />
+                              BANK MANDIRI
+                            </h4>
                           </div>
-                          <span className="font-heading font-black italic tracking-wider text-xl sm:text-2xl text-white">
-                            VISA
+                          <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-300/40 px-2.5 py-1 rounded-full">
+                            Indonesia (IDR)
                           </span>
                         </div>
 
-                        {/* Card Number */}
-                        <div className="my-auto py-1">
-                          <p className="text-[9px] sm:text-[10px] uppercase tracking-wider text-blue-200/80 mb-1">
-                            Visa Card Number (16 Digits)
+                        {/* Nomor Rekening Mandiri */}
+                        <div className="py-1">
+                          <p className="text-[10px] uppercase tracking-wider text-sky-200/80 mb-1">
+                            Nomor Rekening Mandiri / Account Number
                           </p>
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <p className="font-mono text-base sm:text-2xl font-bold tracking-[0.15em] sm:tracking-[0.2em] text-white">
-                              4617 0060 2727 6777
+                            <p className="font-mono text-lg sm:text-2xl font-bold tracking-[0.1em] text-white">
+                              1290016512671
                             </p>
                             <button
                               type="button"
-                              onClick={() => handleCopy("4617006027276777", "visa-card-number")}
-                              className="px-2.5 py-1 text-[11px] font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-sm transition-colors rounded border border-white/30 flex items-center gap-1 shrink-0"
-                              title="Salin Nomor Kartu"
+                              onClick={() => handleCopy("1290016512671", "mandiri-acc-number")}
+                              className="px-3 py-1.5 text-xs font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-sm transition-colors rounded border border-white/30 flex items-center gap-1.5 shrink-0"
+                              title="Salin Nomor Rekening"
                             >
-                              {copiedKey === "visa-card-number" ? (
+                              {copiedKey === "mandiri-acc-number" ? (
                                 <>
                                   <CheckCheck className="w-3.5 h-3.5 text-emerald-300" />
-                                  <span>Tersalin</span>
+                                  <span>Tersalin!</span>
                                 </>
                               ) : (
                                 <>
                                   <Copy className="w-3.5 h-3.5" />
-                                  <span>Salin</span>
+                                  <span>Salin Rekening</span>
                                 </>
                               )}
                             </button>
                           </div>
+                          <p className="text-[10px] text-sky-200/60 mt-1">Format dengan tanda minus: 129-00-1651267-1</p>
                         </div>
 
-                        {/* Cardholder Details */}
-                        <div className="flex flex-wrap items-end justify-between text-xs pt-2 border-t border-white/15 gap-2">
+                        {/* Nama Pemilik Rekening */}
+                        <div className="flex flex-wrap items-end justify-between text-xs pt-3 border-t border-white/15 gap-2">
                           <div className="min-w-0 flex-1">
-                            <p className="text-[9px] uppercase tracking-wider text-blue-200/80">
-                              Cardholder Name / Beneficiary
+                            <p className="text-[9px] uppercase tracking-wider text-sky-200/80">
+                              Nama Pemilik Rekening / Beneficiary Name
                             </p>
-                            <p className="font-semibold tracking-wide uppercase text-[11px] sm:text-xs truncate">
-                              Muhammad Naufal Hanif Saputra
+                            <p className="font-semibold tracking-wide uppercase text-xs sm:text-sm text-white">
+                              MUHAMMAD NAUFAL HANIF SAPUTRA
                             </p>
+                            <p className="text-[10px] text-sky-200/70">KCP Jakarta Cilandak 12903</p>
                           </div>
                           <div className="shrink-0 text-right">
-                            <span className="text-[9px] uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded border border-emerald-400/30 font-medium inline-block">
-                              Verified Visa
+                            <span className="text-[10px] font-mono uppercase tracking-wider text-sky-100 bg-white/10 px-2 py-0.5 rounded border border-white/20">
+                              SWIFT: BMRIIDJA
                             </span>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Data Lengkap Rekening Tujuan Transfer Internasional */}
+                    {/* Tombol Utama Direct Wise Transfer */}
+                    <div className="p-4 sm:p-5 bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-transparent border-2 border-emerald-500/40 rounded-xl space-y-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-emerald-400 block mb-1">
+                            Langkah 1: Bayar Menggunakan Wise
+                          </span>
+                          <h5 className="font-heading font-semibold text-sm text-foreground">
+                            Kirim Uang dari Luar Negeri via Wise (Bisa Pakai Kartu Debit/Kredit)
+                          </h5>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            Klik tombol hijau di bawah untuk langsung membuka formulir pengiriman uang Wise ke Indonesia.
+                          </p>
+                        </div>
+                      </div>
+
+                      <a
+                        href="https://wise.com/send#?sessionId=889745fd-ab7d-46fe-a054-4b42b370f792"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-3.5 px-4 text-xs sm:text-sm font-bold uppercase tracking-wider bg-[#22c55e] hover:bg-[#16a34a] text-white rounded-lg flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-emerald-500/20"
+                      >
+                        <span>Send Money to Indonesia / IDR</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    </div>
+
+                    {/* Rincian Data Penerima Bank Mandiri */}
                     <div className="bg-background border border-border p-4 rounded-lg space-y-3">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between border-b border-border/60 pb-2">
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
-                          Rincian Penerima Pembayaran Internasional (Visa)
+                          Langkah 2: Salin Data Rekening Tujuan ke Wise
                         </span>
                         <span className="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase font-medium">
-                          Active &amp; Verified
+                          Verified
                         </span>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        {/* Visa Card Number */}
+                        {/* Bank Name */}
                         <div className="p-3 bg-secondary/30 rounded border border-border/70 space-y-1">
-                          <span className="text-muted-foreground text-[10px] uppercase block">Nomor Kartu Visa (Visa Direct)</span>
+                          <span className="text-muted-foreground text-[10px] uppercase block">Bank Name</span>
                           <div className="flex items-center justify-between">
-                            <span className="font-mono font-bold text-sm sm:text-base text-foreground">4617 0060 2727 6777</span>
+                            <span className="font-semibold text-foreground">Bank Mandiri</span>
                             <button
                               type="button"
-                              onClick={() => handleCopy("4617006027276777", "doku-intl-card")}
+                              onClick={() => handleCopy("Bank Mandiri", "mandiri-bank-name")}
                               className="text-xs text-muted-foreground hover:text-foreground p-1"
+                              title="Salin Nama Bank"
                             >
-                              {copiedKey === "doku-intl-card" ? (
+                              {copiedKey === "mandiri-bank-name" ? (
                                 <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
@@ -737,29 +769,97 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                           </div>
                         </div>
 
-                        {/* Beneficiary Name */}
+                        {/* Account Number */}
                         <div className="p-3 bg-secondary/30 rounded border border-border/70 space-y-1">
-                          <span className="text-muted-foreground text-[10px] uppercase block">Nama Pemilik Akun / Beneficiary</span>
-                          <span className="font-medium text-foreground block truncate">Muhammad Naufal Hanif Saputra</span>
+                          <span className="text-muted-foreground text-[10px] uppercase block">Account Number</span>
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono font-bold text-sm text-foreground">1290016512671</span>
+                            <button
+                              type="button"
+                              onClick={() => handleCopy("1290016512671", "mandiri-acc-quick")}
+                              className="text-xs text-muted-foreground hover:text-foreground p-1"
+                              title="Salin Nomor Rekening"
+                            >
+                              {copiedKey === "mandiri-acc-quick" ? (
+                                <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Account Holder Name */}
+                        <div className="p-3 bg-secondary/30 rounded border border-border/70 space-y-1">
+                          <span className="text-muted-foreground text-[10px] uppercase block">Account Holder Name</span>
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium text-foreground truncate">MUHAMMAD NAUFAL HANIF SAPUTRA</span>
+                            <button
+                              type="button"
+                              onClick={() => handleCopy("MUHAMMAD NAUFAL HANIF SAPUTRA", "mandiri-acc-name")}
+                              className="text-xs text-muted-foreground hover:text-foreground p-1"
+                              title="Salin Nama Pemilik"
+                            >
+                              {copiedKey === "mandiri-acc-name" ? (
+                                <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* SWIFT Code */}
+                        <div className="p-3 bg-secondary/30 rounded border border-border/70 space-y-1">
+                          <span className="text-muted-foreground text-[10px] uppercase block">SWIFT / BIC Code</span>
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono font-bold text-foreground">BMRIIDJA</span>
+                            <button
+                              type="button"
+                              onClick={() => handleCopy("BMRIIDJA", "mandiri-swift")}
+                              className="text-xs text-muted-foreground hover:text-foreground p-1"
+                              title="Salin SWIFT Code"
+                            >
+                              {copiedKey === "mandiri-swift" ? (
+                                <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                          </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Panduan Pembayaran Internasional Langsung */}
+                    {/* Panduan Tutorial Lengkap Step-by-Step */}
                     <div className="bg-secondary/20 border border-border/80 p-4 rounded-lg space-y-3 text-left">
                       <div className="flex items-center gap-2 text-foreground font-semibold text-xs uppercase tracking-wide">
-                        <Globe className="w-4 h-4 text-blue-400" />
-                        <span>Panduan Pembayaran Internasional (Direct Visa):</span>
+                        <Globe className="w-4 h-4 text-emerald-400" />
+                        <span>Tutorial Pembayaran Internasional via Wise (Langkah Demi Langkah):</span>
                       </div>
                       <ol className="text-xs text-muted-foreground space-y-2 list-decimal list-inside leading-relaxed">
                         <li>
-                          <strong>Visa Direct / Card-to-Card Transfer:</strong> Pembeli dari luar negeri dapat langsung mengirim pembayaran ke nomor kartu Visa <strong className="text-foreground">4617 0060 2727 6777</strong> atas nama <strong className="text-foreground">Muhammad Naufal Hanif Saputra</strong> melalui layanan transfer ke kartu Visa / remittance di mobile banking atau bank lokal masing-masing negara.
+                          <strong>Buka Wise:</strong> Klik tombol hijau <strong className="text-foreground">"Send Money to Indonesia / IDR"</strong> di atas.
                         </li>
                         <li>
-                          <strong>Jumlah Tagihan Tepat:</strong> Pastikan nominal transfer sesuai dengan total tagihan pesanan: <strong className="text-foreground">{formatPrice(orderData?.total || 0)}</strong>.
+                          <strong>Atur Nominal:</strong> Masukkan jumlah tagihan Anda sebesar <strong className="text-foreground">{formatPrice(orderData?.total || 0)}</strong> pada kolom penerima (Recipient gets IDR).
                         </li>
                         <li>
-                          <strong>Unggah Bukti Pembayaran:</strong> Setelah transfer berhasil, unggah resi/tangkapan layar bukti pembayaran melalui form di bawah ini agar pesanan Anda dapat langsung kami proses dan kirim.
+                          <strong>Pilih Penerima (Recipient):</strong> Klik <strong>"Add recipient"</strong> &gt; pilih <strong>"Someone else"</strong>.
+                        </li>
+                        <li>
+                          <strong>Masukkan Data Bank Mandiri:</strong>
+                          <ul className="list-disc list-inside pl-4 pt-1 space-y-1">
+                            <li>Bank: <strong>Bank Mandiri</strong></li>
+                            <li>Nomor Rekening: <strong>1290016512671</strong></li>
+                            <li>Nama Pemilik: <strong>MUHAMMAD NAUFAL HANIF SAPUTRA</strong></li>
+                          </ul>
+                        </li>
+                        <li>
+                          <strong>Bayar dengan Kartu Anda:</strong> Di langkah terakhir (Pay), pilih pembayaran menggunakan <strong>Kartu Debit/Kredit (Visa / Mastercard)</strong> atau rekening bank luar negeri Anda.
+                        </li>
+                        <li>
+                          <strong>Unggah Bukti:</strong> Setelah transfer berhasil, ambil tangkapan layar (screenshot) bukti transfer lalu unggah pada form di bawah ini agar pesanan segera dikirim.
                         </li>
                       </ol>
                     </div>
