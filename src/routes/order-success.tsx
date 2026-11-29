@@ -350,7 +350,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
           )}
 
           {/* Rincian Pesanan Box */}
-          <div className="border border-border p-6 space-y-4 bg-card/40">
+          <div className="border border-border p-4 sm:p-6 space-y-4 bg-card/40 rounded-lg">
             <div className="flex justify-between items-center text-sm border-b border-border/50 pb-3">
               <span className="text-muted-foreground text-xs uppercase tracking-wider">Nomor Pesanan</span>
               <span className="font-heading tracking-wide text-foreground font-medium">{orderNumber}</span>
@@ -435,7 +435,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
           {isPending && (
             <div className="space-y-6">
               {/* Profile Card Sesuai Gambar DOKU */}
-              <div className="border border-border/80 bg-gradient-to-b from-card/80 to-card/40 p-6 rounded-lg space-y-6 shadow-sm">
+              <div className="border border-border/80 bg-gradient-to-b from-card/80 to-card/40 p-4 sm:p-6 rounded-lg space-y-6 shadow-sm">
                 {/* Header Profil Akun Penerima Dinamis sesuai Tab */}
                 <div className="flex flex-col items-center text-center space-y-2 pb-4 border-b border-border/60">
                   <div className="w-14 h-14 rounded-full bg-secondary/80 border border-border flex items-center justify-center text-muted-foreground shadow-inner">
@@ -457,43 +457,43 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                   </p>
                 </div>
 
-                {/* 3 Tab Pilihan Pembayaran Langsung */}
-                <div className="grid grid-cols-3 gap-1.5 p-1.5 bg-secondary/50 border border-border rounded-lg">
+                {/* 3 Tab Pilihan Pembayaran Langsung - Responsif Mobile & Desktop */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 bg-secondary/50 border border-border rounded-lg">
                   <button
                     type="button"
                     onClick={() => setActiveTab("local-qris")}
-                    className={`py-2.5 px-1 sm:px-2 text-[11px] sm:text-xs font-semibold uppercase tracking-wider rounded-md transition-all flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 ${
+                    className={`py-3 px-3 text-xs font-semibold uppercase tracking-wider rounded-md transition-all flex items-center justify-center gap-2 ${
                       activeTab === "local-qris"
-                        ? "bg-foreground text-background shadow-md"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "bg-foreground text-background shadow-md font-bold"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
                     }`}
                   >
                     <QrCode className="w-4 h-4 shrink-0" />
-                    <span className="truncate">Lokal (QRIS)</span>
+                    <span>Lokal (QRIS)</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveTab("local-va")}
-                    className={`py-2.5 px-1 sm:px-2 text-[11px] sm:text-xs font-semibold uppercase tracking-wider rounded-md transition-all flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 ${
+                    className={`py-3 px-3 text-xs font-semibold uppercase tracking-wider rounded-md transition-all flex items-center justify-center gap-2 ${
                       activeTab === "local-va"
-                        ? "bg-foreground text-background shadow-md"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "bg-foreground text-background shadow-md font-bold"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
                     }`}
                   >
                     <CreditCard className="w-4 h-4 shrink-0" />
-                    <span className="truncate">Lokal (VA / ID)</span>
+                    <span>Lokal (VA / ID)</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveTab("international")}
-                    className={`py-2.5 px-1 sm:px-2 text-[11px] sm:text-xs font-semibold uppercase tracking-wider rounded-md transition-all flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 ${
+                    className={`py-3 px-3 text-xs font-semibold uppercase tracking-wider rounded-md transition-all flex items-center justify-center gap-2 ${
                       activeTab === "international"
-                        ? "bg-foreground text-background shadow-md"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "bg-foreground text-background shadow-md font-bold"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
                     }`}
                   >
                     <Globe className="w-4 h-4 shrink-0" />
-                    <span className="truncate">Mancanegara (Visa)</span>
+                    <span>Mancanegara (Visa)</span>
                   </button>
                 </div>
 
@@ -510,11 +510,11 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                     </div>
 
                     {/* QR Code Container */}
-                    <div className="relative inline-block mx-auto p-4 bg-white rounded-xl shadow-lg border border-border/40">
+                    <div className="relative inline-block mx-auto p-3 sm:p-4 bg-white rounded-xl shadow-lg border border-border/40 max-w-full">
                       <img
                         src="/doku-qris.png"
                         alt="QRIS DOKU Yoke Pongky Trisutrisno"
-                        className="w-56 h-56 sm:w-64 sm:h-64 object-contain mx-auto"
+                        className="w-48 h-48 sm:w-64 sm:h-64 max-w-full object-contain mx-auto"
                       />
                       <div className="mt-2 text-[10px] text-zinc-600 font-mono tracking-wider font-semibold">
                         DOKU ID: 1208636329
@@ -522,19 +522,19 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                     </div>
 
                     {/* QR Actions */}
-                    <div className="flex flex-wrap items-center justify-center gap-3">
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
                       <a
                         href="/doku-qris.png"
                         download="qris-doku-rawtix.png"
-                        className="px-4 py-2 text-xs uppercase tracking-wider border border-border hover:border-foreground bg-secondary/30 transition-colors flex items-center gap-2 text-foreground font-medium rounded-sm"
+                        className="w-full sm:w-auto px-4 py-2.5 text-xs uppercase tracking-wider border border-border hover:border-foreground bg-secondary/30 transition-colors flex items-center justify-center gap-2 text-foreground font-medium rounded-sm"
                       >
                         <Download className="w-3.5 h-3.5" />
-                        Unduh QR Code
+                        <span>Unduh QR Code</span>
                       </a>
                       {orderData && (
                         <button
                           onClick={() => handleCopy(orderData.total.toString(), "copy-total-qris")}
-                          className="px-4 py-2 text-xs uppercase tracking-wider border border-border hover:border-foreground bg-secondary/30 transition-colors flex items-center gap-2 text-foreground font-medium rounded-sm"
+                          className="w-full sm:w-auto px-4 py-2.5 text-xs uppercase tracking-wider border border-border hover:border-foreground bg-secondary/30 transition-colors flex items-center justify-center gap-2 text-foreground font-medium rounded-sm"
                         >
                           {copiedKey === "copy-total-qris" ? (
                             <>
@@ -572,7 +572,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                 {/* ===================== OPSI 2: LOKAL (DOKU ID / VIRTUAL ACCOUNT) ===================== */}
                 {activeTab === "local-va" && (
                   <div className="space-y-5">
-                    <div className="bg-background border-2 border-amber-500/40 p-5 rounded-lg space-y-3 shadow-md">
+                    <div className="bg-background border-2 border-amber-500/40 p-4 sm:p-5 rounded-lg space-y-3 shadow-md">
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400">
                           Nomor DOKU ID (Virtual Account)
@@ -582,7 +582,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between gap-3 bg-secondary/30 p-3 rounded border border-border">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-secondary/30 p-3.5 rounded border border-border">
                         <div>
                           <p className="text-[10px] uppercase text-muted-foreground tracking-wider">Nomor Rekening / ID</p>
                           <p className="font-mono text-xl sm:text-2xl font-bold text-foreground tracking-wider">
@@ -591,7 +591,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                         </div>
                         <button
                           onClick={() => handleCopy("1208636329", "doku-id")}
-                          className="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-foreground text-background hover:bg-foreground/90 transition-colors flex items-center gap-1.5 rounded-sm"
+                          className="w-full sm:w-auto px-4 py-2.5 text-xs font-bold uppercase tracking-wider bg-foreground text-background hover:bg-foreground/90 transition-colors flex items-center justify-center gap-1.5 rounded-sm shrink-0"
                         >
                           {copiedKey === "doku-id" ? (
                             <>
@@ -635,20 +635,20 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                 {/* ===================== OPSI 3: MANCANEGARA / INTERNASIONAL (VISA CARD) ===================== */}
                 {activeTab === "international" && (
                   <div className="space-y-6">
-                    {/* Visual Kartu Visa Card */}
-                    <div className="relative overflow-hidden rounded-xl p-6 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-950 text-white shadow-xl border border-blue-400/30">
+                    {/* Visual Kartu Visa Card - Responsif HP & Layar Lebar */}
+                    <div className="relative overflow-hidden rounded-xl p-4 sm:p-6 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-950 text-white shadow-xl border border-blue-400/30">
                       {/* Background decorative circles */}
                       <div className="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-white/5 pointer-events-none" />
                       <div className="absolute -left-6 -top-6 w-28 h-28 rounded-full bg-blue-400/10 pointer-events-none" />
 
-                      <div className="relative z-10 flex flex-col justify-between h-48 sm:h-52">
+                      <div className="relative z-10 flex flex-col justify-between min-h-[190px] sm:h-52 space-y-4 sm:space-y-0">
                         {/* Top Card Row */}
                         <div className="flex items-start justify-between">
                           <div className="flex items-center gap-2">
                             <div className="w-8 h-6 rounded bg-amber-400/80 flex items-center justify-center text-[10px] font-bold text-amber-950 font-mono">
                               CHIP
                             </div>
-                            <span className="text-xs uppercase tracking-[0.2em] font-medium text-blue-200">
+                            <span className="text-[11px] sm:text-xs uppercase tracking-[0.2em] font-medium text-blue-200">
                               Visa Card
                             </span>
                           </div>
@@ -658,18 +658,18 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                         </div>
 
                         {/* Card Number */}
-                        <div className="my-auto">
-                          <p className="text-[10px] uppercase tracking-wider text-blue-200/80 mb-1">
+                        <div className="my-auto py-1">
+                          <p className="text-[9px] sm:text-[10px] uppercase tracking-wider text-blue-200/80 mb-1">
                             Visa Card Number (16 Digits)
                           </p>
-                          <div className="flex items-center justify-between">
-                            <p className="font-mono text-lg sm:text-2xl font-bold tracking-[0.2em] text-white">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <p className="font-mono text-base sm:text-2xl font-bold tracking-[0.15em] sm:tracking-[0.2em] text-white">
                               4617 0060 2727 6777
                             </p>
                             <button
                               type="button"
                               onClick={() => handleCopy("4617006027276777", "visa-card-number")}
-                              className="px-2.5 py-1 text-[11px] font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-sm transition-colors rounded border border-white/30 flex items-center gap-1"
+                              className="px-2.5 py-1 text-[11px] font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-sm transition-colors rounded border border-white/30 flex items-center gap-1 shrink-0"
                               title="Salin Nomor Kartu"
                             >
                               {copiedKey === "visa-card-number" ? (
@@ -688,17 +688,17 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                         </div>
 
                         {/* Cardholder Details */}
-                        <div className="flex items-end justify-between text-xs pt-2 border-t border-white/15">
-                          <div>
+                        <div className="flex flex-wrap items-end justify-between text-xs pt-2 border-t border-white/15 gap-2">
+                          <div className="min-w-0 flex-1">
                             <p className="text-[9px] uppercase tracking-wider text-blue-200/80">
                               Cardholder Name / Beneficiary
                             </p>
-                            <p className="font-semibold tracking-wide uppercase text-[12px] sm:text-xs">
+                            <p className="font-semibold tracking-wide uppercase text-[11px] sm:text-xs truncate">
                               Muhammad Naufal Hanif Saputra
                             </p>
                           </div>
-                          <div className="text-right">
-                            <span className="text-[9px] uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded border border-emerald-400/30 font-medium">
+                          <div className="shrink-0 text-right">
+                            <span className="text-[9px] uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded border border-emerald-400/30 font-medium inline-block">
                               Verified Visa
                             </span>
                           </div>
@@ -768,7 +768,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
               </div>
 
               {/* SECTION: UPLOAD BUKTI PEMBAYARAN */}
-              <div className="border border-border p-6 rounded-lg bg-card/50 space-y-4">
+              <div className="border border-border p-4 sm:p-6 rounded-lg bg-card/50 space-y-4">
                 <div className="flex items-center justify-between border-b border-border/60 pb-3">
                   <div className="flex items-center gap-2">
                     <UploadCloud className="w-4 h-4 text-foreground" />
