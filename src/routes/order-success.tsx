@@ -28,6 +28,7 @@ import {
   User,
   ShieldCheck,
   ImageIcon,
+  Globe,
 } from "lucide-react";
 import { toast } from "sonner";
 import { saveOrderToHistory, updateStoredOrderStatus } from "@/lib/orderStorage";
@@ -48,7 +49,8 @@ function OrderSuccessPage() {
   const [checking, setChecking] = useState(false);
   const [dokuModalOpen, setDokuModalOpen] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<"qris" | "id">("qris");
+  const [activeTab, setActiveTab] = useState<"local" | "international">("local");
+  const [localSubTab, setLocalSubTab] = useState<"qris" | "id">("qris");
 
   // Payment proof states
   const [proofFile, setProofFile] = useState<File | null>(null);
@@ -407,7 +409,7 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
             <div className="flex justify-between items-center text-sm border-b border-border/50 pb-3">
               <span className="text-muted-foreground text-xs uppercase tracking-wider">Metode Pembayaran</span>
               <span className="text-xs uppercase tracking-wider text-foreground font-mono">
-                DOKU (QRIS / ID)
+                DOKU (Lokal &amp; Internasional)
               </span>
             </div>
 
@@ -460,165 +462,348 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
                   </p>
                 </div>
 
-                {/* Tab Switcher: QRIS vs ID/VA */}
-                <div className="grid grid-cols-2 gap-2 p-1 bg-secondary/40 border border-border rounded-md">
+                {/* Tab Switcher Utama: Pembayaran Lokal vs Mancanegara / Internasional */}
+                <div className="grid grid-cols-2 gap-2 p-1.5 bg-secondary/50 border border-border rounded-lg">
                   <button
                     type="button"
-                    onClick={() => setActiveTab("qris")}
-                    className={`py-2.5 text-xs font-semibold uppercase tracking-wider rounded transition-all flex items-center justify-center gap-2 ${
-                      activeTab === "qris"
-                        ? "bg-foreground text-background shadow-sm"
+                    onClick={() => setActiveTab("local")}
+                    className={`py-3 px-2 text-xs font-semibold uppercase tracking-wider rounded-md transition-all flex items-center justify-center gap-2 ${
+                      activeTab === "local"
+                        ? "bg-foreground text-background shadow-md"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     <QrCode className="w-4 h-4" />
-                    QRIS DOKU
+                    <span>Lokal (Indonesia)</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => setActiveTab("id")}
-                    className={`py-2.5 text-xs font-semibold uppercase tracking-wider rounded transition-all flex items-center justify-center gap-2 ${
-                      activeTab === "id"
-                        ? "bg-foreground text-background shadow-sm"
+                    onClick={() => setActiveTab("international")}
+                    className={`py-3 px-2 text-xs font-semibold uppercase tracking-wider rounded-md transition-all flex items-center justify-center gap-2 ${
+                      activeTab === "international"
+                        ? "bg-foreground text-background shadow-md"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    <CreditCard className="w-4 h-4" />
-                    DOKU ID / VA
+                    <Globe className="w-4 h-4" />
+                    <span>Mancanegara / Int'l</span>
                   </button>
                 </div>
 
-                {/* Tab 1: QRIS DOKU Content */}
-                {activeTab === "qris" && (
-                  <div className="space-y-5 text-center">
-                    <div className="space-y-1">
-                      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                        Scan &amp; Bayar Cepat
-                      </p>
-                      <p className="text-[11px] text-muted-foreground">
-                        Mendukung DOKU e-Wallet, GoPay, OVO, Dana, ShopeePay, BCA, Mandiri &amp; Seluruh Aplikasi QRIS
-                      </p>
-                    </div>
-
-                    {/* QR Code Container */}
-                    <div className="relative inline-block mx-auto p-4 bg-white rounded-xl shadow-lg border border-border/40">
-                      <img
-                        src="/doku-qris.png"
-                        alt="QRIS DOKU Yoke Pongky Trisutrisno"
-                        className="w-56 h-56 sm:w-64 sm:h-64 object-contain mx-auto"
-                      />
-                      <div className="mt-2 text-[10px] text-zinc-600 font-mono tracking-wider font-semibold">
-                        DOKU ID: 1208636329
-                      </div>
-                    </div>
-
-                    {/* QR Actions */}
-                    <div className="flex flex-wrap items-center justify-center gap-3">
-                      <a
-                        href="/doku-qris.png"
-                        download="qris-doku-rawtix.png"
-                        className="px-4 py-2 text-xs uppercase tracking-wider border border-border hover:border-foreground bg-secondary/30 transition-colors flex items-center gap-2 text-foreground font-medium rounded-sm"
+                {/* ===================== TAB 1: PEMBAYARAN LOKAL ===================== */}
+                {activeTab === "local" && (
+                  <div className="space-y-6">
+                    {/* Sub-tab Lokal: QRIS vs ID/VA */}
+                    <div className="grid grid-cols-2 gap-2 p-1 bg-secondary/30 border border-border/70 rounded-md">
+                      <button
+                        type="button"
+                        onClick={() => setLocalSubTab("qris")}
+                        className={`py-2 text-xs font-medium uppercase tracking-wider rounded transition-all flex items-center justify-center gap-1.5 ${
+                          localSubTab === "qris"
+                            ? "bg-background text-foreground shadow-sm border border-border"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
                       >
-                        <Download className="w-3.5 h-3.5" />
-                        Unduh QR Code
-                      </a>
-                      {orderData && (
-                        <button
-                          onClick={() => handleCopy(orderData.total.toString(), "copy-total-qris")}
-                          className="px-4 py-2 text-xs uppercase tracking-wider border border-border hover:border-foreground bg-secondary/30 transition-colors flex items-center gap-2 text-foreground font-medium rounded-sm"
-                        >
-                          {copiedKey === "copy-total-qris" ? (
-                            <>
-                              <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />
-                              <span>Nominal Tersalin</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-3.5 h-3.5" />
-                              <span>Salin Nominal Tagihan</span>
-                            </>
-                          )}
-                        </button>
-                      )}
+                        <QrCode className="w-3.5 h-3.5" />
+                        QRIS DOKU
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setLocalSubTab("id")}
+                        className={`py-2 text-xs font-medium uppercase tracking-wider rounded transition-all flex items-center justify-center gap-1.5 ${
+                          localSubTab === "id"
+                            ? "bg-background text-foreground shadow-sm border border-border"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        <CreditCard className="w-3.5 h-3.5" />
+                        DOKU ID / VA
+                      </button>
                     </div>
 
-                    {/* Petunjuk QRIS */}
-                    <div className="bg-secondary/20 border border-border/60 p-4 rounded text-left space-y-2">
-                      <p className="text-xs font-semibold text-foreground tracking-wide uppercase">
-                        Cara Pembayaran QRIS:
-                      </p>
-                      <ol className="text-xs text-muted-foreground space-y-1.5 list-decimal list-inside leading-relaxed">
-                        <li>Buka aplikasi <strong>DOKU</strong> atau e-Wallet / Mobile Banking favorit Anda.</li>
-                        <li>Pilih menu <strong>Scan / Bayar QRIS</strong>.</li>
-                        <li>Arahkan kamera ke kode QR di atas (atau unggah dari galeri jika mengunduh).</li>
-                        <li>
-                          Pastikan nama penerima: <strong className="text-foreground">Yoke Pongky Trisutrisno</strong> dan nominal tepat: <strong className="text-foreground">{formatPrice(orderData?.total || 0)}</strong>.
-                        </li>
-                        <li>Selesaikan pembayaran dan simpan bukti transfer.</li>
-                      </ol>
-                    </div>
+                    {/* Sub-tab: QRIS DOKU */}
+                    {localSubTab === "qris" && (
+                      <div className="space-y-5 text-center">
+                        <div className="space-y-1">
+                          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                            Scan &amp; Bayar Cepat
+                          </p>
+                          <p className="text-[11px] text-muted-foreground">
+                            Mendukung DOKU e-Wallet, GoPay, OVO, Dana, ShopeePay, BCA, Mandiri &amp; Seluruh Aplikasi QRIS
+                          </p>
+                        </div>
+
+                        {/* QR Code Container */}
+                        <div className="relative inline-block mx-auto p-4 bg-white rounded-xl shadow-lg border border-border/40">
+                          <img
+                            src="/doku-qris.png"
+                            alt="QRIS DOKU Yoke Pongky Trisutrisno"
+                            className="w-56 h-56 sm:w-64 sm:h-64 object-contain mx-auto"
+                          />
+                          <div className="mt-2 text-[10px] text-zinc-600 font-mono tracking-wider font-semibold">
+                            DOKU ID: 1208636329
+                          </div>
+                        </div>
+
+                        {/* QR Actions */}
+                        <div className="flex flex-wrap items-center justify-center gap-3">
+                          <a
+                            href="/doku-qris.png"
+                            download="qris-doku-rawtix.png"
+                            className="px-4 py-2 text-xs uppercase tracking-wider border border-border hover:border-foreground bg-secondary/30 transition-colors flex items-center gap-2 text-foreground font-medium rounded-sm"
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            Unduh QR Code
+                          </a>
+                          {orderData && (
+                            <button
+                              onClick={() => handleCopy(orderData.total.toString(), "copy-total-qris")}
+                              className="px-4 py-2 text-xs uppercase tracking-wider border border-border hover:border-foreground bg-secondary/30 transition-colors flex items-center gap-2 text-foreground font-medium rounded-sm"
+                            >
+                              {copiedKey === "copy-total-qris" ? (
+                                <>
+                                  <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />
+                                  <span>Nominal Tersalin</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3.5 h-3.5" />
+                                  <span>Salin Nominal Tagihan</span>
+                                </>
+                              )}
+                            </button>
+                          )}
+                        </div>
+
+                        {/* Petunjuk QRIS */}
+                        <div className="bg-secondary/20 border border-border/60 p-4 rounded text-left space-y-2">
+                          <p className="text-xs font-semibold text-foreground tracking-wide uppercase">
+                            Cara Pembayaran QRIS:
+                          </p>
+                          <ol className="text-xs text-muted-foreground space-y-1.5 list-decimal list-inside leading-relaxed">
+                            <li>Buka aplikasi <strong>DOKU</strong> atau e-Wallet / Mobile Banking favorit Anda.</li>
+                            <li>Pilih menu <strong>Scan / Bayar QRIS</strong>.</li>
+                            <li>Arahkan kamera ke kode QR di atas (atau unggah dari galeri jika mengunduh).</li>
+                            <li>
+                              Pastikan nama penerima: <strong className="text-foreground">Yoke Pongky Trisutrisno</strong> dan nominal tepat: <strong className="text-foreground">{formatPrice(orderData?.total || 0)}</strong>.
+                            </li>
+                            <li>Selesaikan pembayaran dan simpan bukti transfer.</li>
+                          </ol>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Sub-tab: DOKU ID / VA */}
+                    {localSubTab === "id" && (
+                      <div className="space-y-5">
+                        <div className="bg-background border-2 border-amber-500/40 p-5 rounded-lg space-y-3 shadow-md">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400">
+                              Nomor DOKU ID (Virtual Account)
+                            </span>
+                            <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
+                              Diverifikasi
+                            </span>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-3 bg-secondary/30 p-3 rounded border border-border">
+                            <div>
+                              <p className="text-[10px] uppercase text-muted-foreground tracking-wider">DOKU ID</p>
+                              <p className="font-mono text-xl sm:text-2xl font-bold text-foreground tracking-wider">
+                                1208636329
+                              </p>
+                            </div>
+                            <button
+                              onClick={() => handleCopy("1208636329", "doku-id")}
+                              className="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-foreground text-background hover:bg-foreground/90 transition-colors flex items-center gap-1.5 rounded-sm"
+                            >
+                              {copiedKey === "doku-id" ? (
+                                <>
+                                  <CheckCheck className="w-4 h-4 text-emerald-600" />
+                                  <span>Tersalin!</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-4 h-4" />
+                                  <span>Salin ID</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+
+                          <div className="flex justify-between items-center text-xs pt-1 text-muted-foreground">
+                            <span>Nama Akun Tujuan:</span>
+                            <strong className="text-foreground font-semibold">Yoke Pongky Trisutrisno</strong>
+                          </div>
+                        </div>
+
+                        {/* Petunjuk Transfer ID */}
+                        <div className="bg-secondary/20 border border-border/60 p-4 rounded text-left space-y-3">
+                          <p className="text-xs font-semibold text-foreground tracking-wide uppercase">
+                            Petunjuk Transfer ke DOKU ID:
+                          </p>
+                          <div className="space-y-2.5 text-xs text-muted-foreground leading-relaxed">
+                            <div className="border-l-2 border-foreground/40 pl-3">
+                              <strong className="text-foreground block mb-0.5">1. Sesama Pengguna DOKU:</strong>
+                              Buka aplikasi DOKU &gt; Menu Transfer &gt; Ke DOKU ID &gt; Masukkan ID <strong>1208636329</strong> &gt; Masukkan nominal tagihan.
+                            </div>
+                            <div className="border-l-2 border-foreground/40 pl-3">
+                              <strong className="text-foreground block mb-0.5">2. Transfer dari Bank (BCA, Mandiri, Permata, dll):</strong>
+                              Buka Mobile Banking / ATM &gt; Pilih menu Transfer Virtual Account / Top Up DOKU &gt; Masukkan nomor tujuan <strong>1208636329</strong> &gt; Pastikan tertera <strong>Yoke Pongky Trisutrisno</strong>.
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
 
-                {/* Tab 2: DOKU ID / VA Content */}
-                {activeTab === "id" && (
-                  <div className="space-y-5">
-                    {/* DOKU ID Highlight Box */}
-                    <div className="bg-background border-2 border-amber-500/40 p-5 rounded-lg space-y-3 shadow-md">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-400">
-                          Nomor DOKU ID (Virtual Account)
-                        </span>
-                        <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
-                          Diverifikasi
-                        </span>
-                      </div>
+                {/* ===================== TAB 2: PEMBAYARAN MANCANEGARA / INTERNASIONAL ===================== */}
+                {activeTab === "international" && (
+                  <div className="space-y-6">
+                    {/* Visual Kartu Visa Card DOKU */}
+                    <div className="relative overflow-hidden rounded-xl p-6 bg-gradient-to-br from-blue-700 via-blue-800 to-indigo-950 text-white shadow-xl border border-blue-400/30">
+                      {/* Background decorative circles */}
+                      <div className="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-white/5 pointer-events-none" />
+                      <div className="absolute -left-6 -top-6 w-28 h-28 rounded-full bg-blue-400/10 pointer-events-none" />
 
-                      <div className="flex items-center justify-between gap-3 bg-secondary/30 p-3 rounded border border-border">
-                        <div>
-                          <p className="text-[10px] uppercase text-muted-foreground tracking-wider">DOKU ID</p>
-                          <p className="font-mono text-xl sm:text-2xl font-bold text-foreground tracking-wider">
-                            1208636329
-                          </p>
+                      <div className="relative z-10 flex flex-col justify-between h-44 sm:h-48">
+                        {/* Top Card Row */}
+                        <div className="flex items-start justify-between">
+                          <div className="flex items-center gap-2">
+                            <div className="w-8 h-6 rounded bg-amber-400/80 flex items-center justify-center text-[10px] font-bold text-amber-950 font-mono">
+                              CHIP
+                            </div>
+                            <span className="text-xs uppercase tracking-[0.2em] font-medium text-blue-200">
+                              DOKU Visa Card
+                            </span>
+                          </div>
+                          <span className="font-heading font-black italic tracking-wider text-xl sm:text-2xl text-white">
+                            VISA
+                          </span>
                         </div>
-                        <button
-                          onClick={() => handleCopy("1208636329", "doku-id")}
-                          className="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-foreground text-background hover:bg-foreground/90 transition-colors flex items-center gap-1.5 rounded-sm"
-                        >
-                          {copiedKey === "doku-id" ? (
-                            <>
-                              <CheckCheck className="w-4 h-4 text-emerald-600" />
-                              <span>Tersalin!</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-4 h-4" />
-                              <span>Salin ID</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
 
-                      <div className="flex justify-between items-center text-xs pt-1 text-muted-foreground">
-                        <span>Nama Akun Tujuan:</span>
-                        <strong className="text-foreground font-semibold">Yoke Pongky Trisutrisno</strong>
+                        {/* Card Number */}
+                        <div className="my-auto">
+                          <p className="text-[10px] uppercase tracking-wider text-blue-200/80 mb-1">
+                            Card Number
+                          </p>
+                          <div className="flex items-center justify-between">
+                            <p className="font-mono text-lg sm:text-xl font-bold tracking-[0.25em] text-white">
+                              4617 •••• •••• 6777
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => handleCopy("4617006027276777", "visa-card-number")}
+                              className="px-2.5 py-1 text-[11px] font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-sm transition-colors rounded border border-white/30 flex items-center gap-1"
+                              title="Salin Nomor Kartu"
+                            >
+                              {copiedKey === "visa-card-number" ? (
+                                <>
+                                  <CheckCheck className="w-3 h-3 text-emerald-300" />
+                                  <span>Tersalin</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3 h-3" />
+                                  <span>Salin</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Cardholder Details */}
+                        <div className="flex items-end justify-between text-xs pt-2 border-t border-white/15">
+                          <div>
+                            <p className="text-[9px] uppercase tracking-wider text-blue-200/80">
+                              Cardholder Name
+                            </p>
+                            <p className="font-semibold tracking-wide uppercase text-[12px] sm:text-xs">
+                              Muhammad Naufal Hanif Saputra
+                            </p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-[9px] uppercase tracking-wider text-blue-200/80">
+                              DOKU Wallet ID
+                            </p>
+                            <p className="font-mono font-bold tracking-wider text-amber-300">
+                              1002007563
+                            </p>
+                          </div>
+                        </div>
                       </div>
                     </div>
 
-                    {/* Petunjuk Transfer ID */}
-                    <div className="bg-secondary/20 border border-border/60 p-4 rounded text-left space-y-3">
-                      <p className="text-xs font-semibold text-foreground tracking-wide uppercase">
-                        Petunjuk Transfer ke DOKU ID:
-                      </p>
-                      <div className="space-y-2.5 text-xs text-muted-foreground leading-relaxed">
-                        <div className="border-l-2 border-foreground/40 pl-3">
-                          <strong className="text-foreground block mb-0.5">1. Sesama Pengguna DOKU:</strong>
-                          Buka aplikasi DOKU &gt; Menu Transfer &gt; Ke DOKU ID &gt; Masukkan ID <strong>1208636329</strong> &gt; Masukkan nominal tagihan.
+                    {/* DOKU e-Wallet ID Recipient Info */}
+                    <div className="bg-background border border-border p-4 rounded-lg space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          DOKU Global e-Wallet Account
+                        </span>
+                        <span className="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase font-medium">
+                          Active &amp; Verified
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div className="p-3 bg-secondary/30 rounded border border-border/70 space-y-1">
+                          <span className="text-muted-foreground text-[10px] uppercase block">DOKU Wallet ID</span>
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono font-bold text-base text-foreground">1002007563</span>
+                            <button
+                              type="button"
+                              onClick={() => handleCopy("1002007563", "doku-intl-id")}
+                              className="text-xs text-muted-foreground hover:text-foreground"
+                            >
+                              {copiedKey === "doku-intl-id" ? (
+                                <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                          </div>
                         </div>
-                        <div className="border-l-2 border-foreground/40 pl-3">
-                          <strong className="text-foreground block mb-0.5">2. Transfer dari Bank (BCA, Mandiri, Permata, dll):</strong>
-                          Buka Mobile Banking / ATM &gt; Pilih menu Transfer Virtual Account / Top Up DOKU &gt; Masukkan nomor tujuan <strong>1208636329</strong> &gt; Pastikan tertera <strong>Yoke Pongky Trisutrisno</strong>.
+
+                        <div className="p-3 bg-secondary/30 rounded border border-border/70 space-y-1">
+                          <span className="text-muted-foreground text-[10px] uppercase block">Account Holder</span>
+                          <span className="font-medium text-foreground block truncate">Muhammad Naufal Hanif Saputra</span>
                         </div>
+                      </div>
+                    </div>
+
+                    {/* International Client Guide & Direct Payment Support */}
+                    <div className="bg-secondary/20 border border-border/80 p-4 rounded-lg space-y-3 text-left">
+                      <div className="flex items-center gap-2 text-foreground font-semibold text-xs uppercase tracking-wide">
+                        <Globe className="w-4 h-4 text-blue-400" />
+                        <span>International Payment Instructions / Cara Bayar:</span>
+                      </div>
+                      <ol className="text-xs text-muted-foreground space-y-2 list-decimal list-inside leading-relaxed">
+                        <li>
+                          <strong>DOKU e-Wallet / Visa Direct:</strong> Send funds to DOKU Account ID <strong className="text-foreground">1002007563</strong> (Name: <strong className="text-foreground">Muhammad Naufal Hanif Saputra</strong>).
+                        </li>
+                        <li>
+                          <strong>Credit Card / Custom Invoice:</strong> International clients who wish to pay directly using foreign Visa / Mastercard can request a direct secure payment link via our Customer Service.
+                        </li>
+                        <li>
+                          <strong>Confirmation:</strong> Once transferred, please upload your transfer receipt or payment confirmation below to expedite order processing.
+                        </li>
+                      </ol>
+
+                      <div className="pt-2">
+                        <a
+                          href={`https://wa.me/6285719636329?text=${encodeURIComponent(
+                            `Hello RAWTIX, I am an international buyer for Order #${orderNumber}. Total: ${formatPrice(
+                              orderData?.total || 0
+                            )}. I would like to confirm my payment via Visa / International transfer.`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full py-2.5 px-4 text-xs font-semibold uppercase tracking-wider bg-emerald-600 hover:bg-emerald-500 text-white rounded flex items-center justify-center gap-2 transition-colors shadow-sm"
+                        >
+                          <MessageCircle className="w-4 h-4" />
+                          <span>Contact Support for International Payment</span>
+                        </a>
                       </div>
                     </div>
                   </div>
