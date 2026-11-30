@@ -6,6 +6,7 @@
   "main": "@tanstack/react-start/server-entry",
   "vars": {
     "APP_URL": "https://rawtix.id",
+    "PAYMENT_MODE": "doku_gateway",
     "DOKU_CLIENT_ID": "BRN-0229-1794847405864",
     "DOKU_IS_PRODUCTION": "true",
     "KOMERCE_API_KEY": "zZB8GVM93ab23fcdb95c07e8V66uYqGR",

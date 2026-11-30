@@ -282,6 +282,12 @@ function OrderSuccessPage() {
     isCancelled &&
     (orderData?.expiry_time ? new Date(orderData.expiry_time).getTime() <= Date.now() : true);
 
+  const isDokuGatewayUrl = Boolean(
+    orderData?.payment_proof_url &&
+    orderData.payment_proof_url.startsWith("http") &&
+    orderData.payment_proof_url.includes("doku.com")
+  );
+
   const hasSubmittedProof = Boolean(
     orderData?.payment_proof_submitted_at ||
     (orderData?.payment_proof_url && !orderData.payment_proof_url.includes("doku.com"))
@@ -433,8 +439,53 @@ Mohon dicek dan diverifikasi agar pesanan segera diproses. Terima kasih!`
             )}
           </div>
 
+          {/* PEMBAYARAN VIA DOKU PAYMENT GATEWAY OTOMATIS */}
+          {isPending && isDokuGatewayUrl && orderData?.payment_proof_url && (
+            <div className="space-y-6">
+              <div className="border border-border/80 bg-gradient-to-b from-card/80 to-card/40 p-6 rounded-lg space-y-6 shadow-sm text-center">
+                <div className="w-14 h-14 mx-auto rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                  <CreditCard className="w-7 h-7" />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-heading text-base font-bold text-foreground tracking-wide">
+                    DOKU Payment Gateway
+                  </h3>
+                  <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
+                    Pembayaran pesanan Anda diproses melalui DOKU Checkout Gateway. Klik tombol di bawah untuk melanjutkan atau menyelesaikan pembayaran Anda.
+                  </p>
+                </div>
+
+                <div className="space-y-3 pt-2">
+                  <a
+                    href={orderData.payment_proof_url}
+                    className="w-full py-3.5 text-xs tracking-[0.25em] uppercase bg-amber-500 text-black font-bold hover:bg-amber-400 transition-colors flex items-center justify-center gap-2 shadow-sm rounded-sm"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Lanjutkan Pembayaran di DOKU
+                  </a>
+
+                  <button
+                    onClick={() => fetchOrder(true)}
+                    disabled={checking}
+                    className="w-full py-3 text-xs tracking-[0.2em] uppercase border border-border hover:border-foreground transition-colors flex items-center justify-center gap-2 text-foreground disabled:opacity-50 rounded-sm"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${checking ? "animate-spin" : ""}`} />
+                    {checking ? "Memeriksa Status..." : "Cek Status Pembayaran"}
+                  </button>
+                </div>
+
+                <div className="border border-amber-500/30 bg-amber-500/5 p-4 flex gap-3 items-start rounded-sm text-left">
+                  <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Status pembayaran akan otomatis terverifikasi setelah Anda menyelesaikan transaksi di DOKU. Anda juga dapat menekan tombol <strong>Cek Status Pembayaran</strong> di atas.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* DOKU DIRECT PAYMENT CARD (QRIS & ID) */}
-          {isPending && (
+          {isPending && !isDokuGatewayUrl && (
             <div className="space-y-6">
               {/* Profile Card Sesuai Gambar DOKU */}
               <div className="border border-border/80 bg-gradient-to-b from-card/80 to-card/40 p-4 sm:p-6 rounded-lg space-y-6 shadow-sm">
