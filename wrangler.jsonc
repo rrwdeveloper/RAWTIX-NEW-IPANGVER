@@ -10,9 +10,9 @@
     "DOKU_CLIENT_ID": "BRN-0229-1794847405864",
     "DOKU_IS_PRODUCTION": "true",
     "KOMERCE_API_KEY": "zZB8GVM93ab23fcdb95c07e8V66uYqGR",
-    "SUPABASE_URL": "https://qoyqiywmoxqlhcuknkwe.supabase.co",
-    "SUPABASE_PUBLISHABLE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFveXFpeXdtb3hxbGhjdWtua3dlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NDU1NDIsImV4cCI6MjExMDQyMTU0Mn0.k_Im9U4VoIYI-BBw2kK-M-tIfg_gWtFnwmTSQA4HZq0",
-    "VITE_SUPABASE_URL": "https://qoyqiywmoxqlhcuknkwe.supabase.co",
-    "VITE_SUPABASE_PUBLISHABLE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFveXFpeXdtb3hxbGhjdWtua3dlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NDU1NDIsImV4cCI6MjExMDQyMTU0Mn0.k_Im9U4VoIYI-BBw2kK-M-tIfg_gWtFnwmTSQA4HZq0"
+    "SUPABASE_URL": "https://gvxxbvuxqiurebjkcckw.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_Z8dhByozZSzMK2qjwswTyA_BYX3cvi0",
+    "VITE_SUPABASE_URL": "https://gvxxbvuxqiurebjkcckw.supabase.co",
+    "VITE_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_Z8dhByozZSzMK2qjwswTyA_BYX3cvi0"
   }
 }

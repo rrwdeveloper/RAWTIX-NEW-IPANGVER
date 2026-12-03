@@ -9,13 +9,13 @@ function createSupabaseClient() {
     import.meta.env.VITE_SUPABASE_URL || 
     process.env.SUPABASE_URL || 
     process.env.VITE_SUPABASE_URL ||
-    "https://qoyqiywmoxqlhcuknkwe.supabase.co";
+    "https://gvxxbvuxqiurebjkcckw.supabase.co";
 
   const SUPABASE_PUBLISHABLE_KEY = 
     import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 
     process.env.SUPABASE_PUBLISHABLE_KEY || 
     process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFveXFpeXdtb3hxbGhjdWtua3dlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ4NDU1NDIsImV4cCI6MjExMDQyMTU0Mn0.k_Im9U4VoIYI-BBw2kK-M-tIfg_gWtFnwmTSQA4HZq0";
+    "sb_publishable_Z8dhByozZSzMK2qjwswTyA_BYX3cvi0";
 
 
   return createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
