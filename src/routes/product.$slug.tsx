@@ -62,8 +62,9 @@ function ProductDetailPage() {
       }
     },
     initialData: loaderData?.product ?? undefined,
-    staleTime: 0,
-    refetchOnMount: "always",
+    staleTime: 5 * 60 * 1000,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
   });
 
   const catalogueItem = READY_STOCK_CATALOGUE.find((item) => item.slug === slug);

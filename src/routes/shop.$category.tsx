@@ -73,9 +73,9 @@ function CategoryPage() {
       return data;
     },
     initialData: loaderData?.categoryData ?? undefined,
-    staleTime: 0,
-    refetchOnMount: "always",
-    refetchOnWindowFocus: true,
+    staleTime: 5 * 60 * 1000,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
   });
 
   const { data: products, isLoading } = useQuery({
@@ -94,9 +94,9 @@ function CategoryPage() {
       return data as ProductWithRelations[];
     },
     initialData: loaderData?.products ?? undefined,
-    staleTime: 0,
-    refetchOnMount: "always",
-    refetchOnWindowFocus: true,
+    staleTime: 5 * 60 * 1000,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
   });
 
   const displayProducts: ProductWithRelations[] = products ?? [];

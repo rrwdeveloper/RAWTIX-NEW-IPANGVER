@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { compressImageToWebP } from "@/lib/imageUpload";
 import { Plus, Trash2, Upload, Star, Link as LinkIcon } from "lucide-react";
 import { toast } from "sonner";
 
@@ -87,17 +88,21 @@ export function ProductForm({ initialData, categories, onSubmit, isSubmitting, e
         toast.error(`File "${file.name}" bukan gambar`);
         continue;
       }
-      if (file.size > 5 * 1024 * 1024) {
-        toast.error(`File "${file.name}" melebihi ukuran 5MB`);
+      if (file.size > 15 * 1024 * 1024) {
+        toast.error(`File "${file.name}" melebihi ukuran 15MB`);
         continue;
       }
 
-      const ext = file.name.split(".").pop();
-      const path = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
+      const optimizedBlob = await compressImageToWebP(file, { maxWidth: 1200, quality: 0.82 });
+      const path = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.webp`;
 
       const { error: uploadError } = await supabase.storage
         .from("product-images")
-        .upload(path, file, { upsert: true });
+        .upload(path, optimizedBlob, {
+          upsert: true,
+          contentType: "image/webp",
+          cacheControl: "31536000",
+        });
 
       if (uploadError) {
         toast.error(`Gagal upload "${file.name}": ${uploadError.message}`);
@@ -243,7 +248,7 @@ export function ProductForm({ initialData, categories, onSubmit, isSubmitting, e
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 mt-2 pt-2 border-t border-border/50 text-[10px]">
-          <p className="text-muted-foreground">Klik ★ untuk set gambar utama. Max 5MB per file.</p>
+          <p className="text-muted-foreground">Klik ★ untuk set gambar utama. Otomatis dikompresi ke WebP (maks 15MB/file).</p>
           <button
             type="button"
             onClick={() => setShowManualUrl(!showManualUrl)}

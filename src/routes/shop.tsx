@@ -58,9 +58,9 @@ function ShopPage() {
     },
     // Seed from SSR loader so first paint is instant
     initialData: loaderData?.products ?? undefined,
-    staleTime: 0,
-    refetchOnMount: "always",
-    refetchOnWindowFocus: true,
+    staleTime: 5 * 60 * 1000,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
   });
 
   const displayProducts: ProductWithRelations[] = dbProducts ?? [];

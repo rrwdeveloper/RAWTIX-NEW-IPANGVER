@@ -127,9 +127,9 @@ function HomePage() {
       return data;
     },
     initialData: loaderData?.products ?? undefined,
-    staleTime: 0,
-    refetchOnMount: "always",
-    refetchOnWindowFocus: true,
+    staleTime: 5 * 60 * 1000,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
   });
 
   // Use database products dynamically if present, fallback to static catalogue only if DB is empty
