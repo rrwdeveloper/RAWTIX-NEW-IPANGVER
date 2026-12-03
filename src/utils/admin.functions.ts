@@ -162,44 +162,172 @@ export const getAdminDashboardStats = createServerFn({ method: "POST" })
       }));
     }
 
-    // Benchmark / Dummy Executive Data (blended with real database if available)
-    const benchmarkGross = 94250000;
-    const finalRevenue = dbRevenue > 0 ? dbRevenue : benchmarkGross;
-    const finalPaidCount = paidOrders.length > 0 ? paidOrders.length : 74;
-    const finalAov = Math.round(finalRevenue / finalPaidCount);
+    const paidOrderIds = paidOrders.map((o) => o.id);
+    const { data: paidOrderItems } =
+      paidOrderIds.length > 0
+        ? await client
+            .from("order_items")
+            .select("order_id, product_name, price, quantity")
+            .in("order_id", paidOrderIds)
+        : { data: [] as Array<{ order_id: string; product_name: string; price: number; quantity: number }> };
+
+    const itemsByOrderId = new Map<string, Array<{ product_name: string; price: number; quantity: number }>>();
+    for (const item of paidOrderItems || []) {
+      const list = itemsByOrderId.get(item.order_id) || [];
+      list.push(item);
+      itemsByOrderId.set(item.order_id, list);
+    }
+
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startOf7Days = new Date(startOfToday);
+    startOf7Days.setDate(startOf7Days.getDate() - 6);
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    const computePeriod = (
+      period: "hari_ini" | "7_hari" | "bulan_ini" | "semua",
+      shortName: string,
+      fullName: string,
+      chartSubtitle: string
+    ) => {
+      const inRange = (createdAt: string) => {
+        if (period === "semua") return true;
+        const d = new Date(createdAt);
+        if (period === "hari_ini") return d >= startOfToday;
+        if (period === "7_hari") return d >= startOf7Days;
+        return d >= startOfMonth;
+      };
+
+      const filteredAll = allOrders.filter((o) => inRange(o.created_at));
+      const filteredPaid = paidOrders.filter((o) => inRange(o.created_at));
+      const grossRevenue = filteredPaid.reduce((acc, o) => acc + (Number(o.total) || 0), 0);
+      const successfulOrdersCount = filteredPaid.length;
+      const avgOrderValue = successfulOrdersCount > 0 ? Math.round(grossRevenue / successfulOrdersCount) : 0;
+      const conversionRate =
+        filteredAll.length > 0 ? Number(((successfulOrdersCount / filteredAll.length) * 100).toFixed(1)) : 0;
+
+      // Payment method share
+      let dokuAmount = 0;
+      let bankAmount = 0;
+      for (const o of filteredPaid) {
+        const amt = Number(o.total) || 0;
+        const method = (o.payment_method || "").toLowerCase();
+        if (method.includes("doku") || method.includes("qris") || method.includes("va")) {
+          dokuAmount += amt;
+        } else {
+          bankAmount += amt;
+        }
+      }
+      const dokuPct = grossRevenue > 0 ? Math.round((dokuAmount / grossRevenue) * 100) : 0;
+      const bankPct = grossRevenue > 0 ? 100 - dokuPct : 0;
+
+      // Top products
+      const productMap = new Map<string, { name: string; sold: number; revenue: number }>();
+      for (const o of filteredPaid) {
+        for (const item of itemsByOrderId.get(o.id) || []) {
+          const prev = productMap.get(item.product_name) || { name: item.product_name, sold: 0, revenue: 0 };
+          prev.sold += Number(item.quantity) || 0;
+          prev.revenue += (Number(item.price) || 0) * (Number(item.quantity) || 0);
+          productMap.set(item.product_name, prev);
+        }
+      }
+      const topProducts = Array.from(productMap.values())
+        .sort((a, b) => b.revenue - a.revenue)
+        .slice(0, 5);
+
+      // Trend buckets
+      const bucketMap = new Map<string, { month: string; revenue: number; orders: number }>();
+      if (period === "hari_ini") {
+        const slots = ["00:00 - 06:00", "06:00 - 12:00", "12:00 - 18:00", "18:00 - 24:00"];
+        slots.forEach((s) => bucketMap.set(s, { month: s, revenue: 0, orders: 0 }));
+        for (const o of filteredPaid) {
+          const h = new Date(o.created_at).getHours();
+          const slot = slots[Math.min(3, Math.floor(h / 6))];
+          const b = bucketMap.get(slot)!;
+          b.revenue += Number(o.total) || 0;
+          b.orders += 1;
+        }
+      } else if (period === "7_hari") {
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(startOfToday);
+          d.setDate(d.getDate() - i);
+          const label = d.toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+          bucketMap.set(label, { month: label, revenue: 0, orders: 0 });
+        }
+        for (const o of filteredPaid) {
+          const label = new Date(o.created_at).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+          const b = bucketMap.get(label);
+          if (b) {
+            b.revenue += Number(o.total) || 0;
+            b.orders += 1;
+          }
+        }
+      } else {
+        for (const o of filteredPaid) {
+          const label = new Date(o.created_at).toLocaleDateString("id-ID", { month: "short", year: "numeric" });
+          const b = bucketMap.get(label) || { month: label, revenue: 0, orders: 0 };
+          b.revenue += Number(o.total) || 0;
+          b.orders += 1;
+          bucketMap.set(label, b);
+        }
+      }
+
+      const rawTrend = Array.from(bucketMap.values());
+      const maxRev = rawTrend.reduce((m, r) => Math.max(m, r.revenue), 0);
+      const monthlyTrend = rawTrend.map((r) => ({
+        ...r,
+        isPeak: maxRev > 0 && r.revenue === maxRev,
+      }));
+
+      return {
+        shortName,
+        fullName,
+        grossRevenue,
+        growthText:
+          successfulOrdersCount > 0
+            ? `${successfulOrdersCount} pesanan lunas & selesai`
+            : "Belum ada transaksi lunas",
+        avgOrderValue,
+        successfulOrdersCount,
+        conversionRate,
+        chartSubtitle,
+        monthlyTrend,
+        paymentMethodShare: [
+          { name: "DOKU Payment Gateway", percentage: dokuPct, amount: dokuAmount },
+          { name: "Direct Bank Transfer", percentage: bankPct, amount: bankAmount },
+        ],
+        topProducts,
+      };
+    };
+
+    const byPeriod = {
+      hari_ini: computePeriod("hari_ini", "Hari Ini", "Hari Ini — Real-time", "Hari Ini • Transaksi Real-time"),
+      "7_hari": computePeriod("7_hari", "7 Hari Terakhir", "7 Hari Terakhir", "7 Hari Terakhir • Volume Penjualan Harian"),
+      bulan_ini: computePeriod("bulan_ini", "Bulan Ini", "Bulan Ini", "Bulan Ini • Volume Penjualan"),
+      semua: computePeriod("semua", "Semua Data", "Semua Data (Real-time)", "Semua Periode • Volume Penjualan"),
+    };
+
+    const finalPaidCount = paidOrders.length;
+    const finalAov = finalPaidCount > 0 ? Math.round(dbRevenue / finalPaidCount) : 0;
 
     return {
       role,
       isOwner,
-      totalOrders: allOrders.length > 0 ? allOrders.length : 80,
+      totalOrders: allOrders.length,
       totalProducts: productsRes.count ?? 0,
       pendingOrders: pendingOrdersRes.count ?? 0,
       proofSubmitted: proofOrdersRes.count ?? 0,
       processingOrders: processingOrdersRes.count ?? 0,
       recentOrders: recentOrders ?? [],
       financials: {
-        grossRevenue: finalRevenue,
+        grossRevenue: dbRevenue,
         avgOrderValue: finalAov,
         successfulOrdersCount: finalPaidCount,
-        conversionRate: 92.5,
-        monthlyTrend: [
-          { month: "Jun", revenue: 42500000, orders: 32 },
-          { month: "Jul", revenue: 58900000, orders: 45 },
-          { month: "Agu", revenue: 64200000, orders: 50 },
-          { month: "Sep", revenue: 71800000, orders: 56 },
-          { month: "Okt", revenue: 86500000, orders: 68 },
-          { month: "Nov", revenue: finalRevenue, orders: finalPaidCount },
-        ],
-        paymentMethodShare: [
-          { name: "DOKU Payment Gateway", percentage: 68, amount: Math.round(finalRevenue * 0.68) },
-          { name: "Direct Bank Transfer", percentage: 32, amount: Math.round(finalRevenue * 0.32) },
-        ],
-        topProducts: [
-          { name: "Javas Fireman Clasp", sold: 28, revenue: 36372000 },
-          { name: "Phoenix Fireman Clasp", sold: 22, revenue: 32978000 },
-          { name: "Urban Wide Signature", sold: 16, revenue: 19184000 },
-          { name: "Green Javas Fireman", sold: 8, revenue: 10392000 },
-        ],
+        conversionRate: byPeriod.semua.conversionRate,
+        monthlyTrend: byPeriod.semua.monthlyTrend,
+        paymentMethodShare: byPeriod.semua.paymentMethodShare,
+        topProducts: byPeriod.semua.topProducts,
+        byPeriod,
       },
       teamMembers,
     };
@@ -246,12 +374,11 @@ export const getAdminOrders = createServerFn({ method: "POST" })
       ["paid", "processing", "shipped", "delivered"].includes(o.status)
     );
     const dbTotalRevenue = paidOrCompleted.reduce((acc, o) => acc + (o.total || 0), 0);
-    // If small test dataset, blend with executive benchmark or display real
-    const totalRevenue = dbTotalRevenue > 0 ? dbTotalRevenue : 48500000;
+    const totalRevenue = dbTotalRevenue;
 
     const pendingOrders = allOrdersList.filter((o) => o.status === "pending");
     const dbPendingAmount = pendingOrders.reduce((acc, o) => acc + (o.total || 0), 0);
-    const pendingAmount = dbPendingAmount > 0 ? dbPendingAmount : 4250000;
+    const pendingAmount = dbPendingAmount;
 
     const needToShipCount = allOrdersList.filter((o) =>
       ["paid", "processing"].includes(o.status)
@@ -261,7 +388,7 @@ export const getAdminOrders = createServerFn({ method: "POST" })
     const successRate =
       allOrdersList.length > 0
         ? ((paidOrCompleted.length / allOrdersList.length) * 100).toFixed(1)
-        : "96.8";
+        : "0.0";
 
     // Extract available payment methods & couriers
     const paymentMethodsSet = new Set<string>();

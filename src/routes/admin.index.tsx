@@ -189,122 +189,9 @@ function AdminDashboard() {
   }
 
   // ─────────────────────────────────────────────────────────────────────────────
-  // DYNAMIC DATA BY SELECTED PERIOD (FILTERED)
+  // DYNAMIC DATA BY SELECTED PERIOD (100% REAL-TIME FROM DATABASE)
   // ─────────────────────────────────────────────────────────────────────────────
-  const baseFin = stats.financials;
-
-  const periodOptions: Record<
-    PeriodFilter,
-    {
-      shortName: string;
-      fullName: string;
-      grossRevenue: number;
-      growthText: string;
-      avgOrderValue: number;
-      successfulOrdersCount: number;
-      conversionRate: number;
-      chartSubtitle: string;
-      monthlyTrend: Array<{ month: string; revenue: number; orders: number; isPeak?: boolean }>;
-      paymentMethodShare: Array<{ name: string; percentage: number; amount: number }>;
-      topProducts: Array<{ name: string; sold: number; revenue: number }>;
-    }
-  > = {
-    hari_ini: {
-      shortName: "Hari Ini (17 Nov 2026)",
-      fullName: "Hari Ini — 17 November 2026",
-      grossRevenue: 3897000,
-      growthText: "3 transaksi terverifikasi hari ini",
-      avgOrderValue: 1299000,
-      successfulOrdersCount: 3,
-      conversionRate: 100,
-      chartSubtitle: "17 November 2026 • Real-time Transaksi Per Sesi",
-      monthlyTrend: [
-        { month: "Pkl 09.00 - 12.00", revenue: 1299000, orders: 1 },
-        { month: "Pkl 12.00 - 15.00", revenue: 1299000, orders: 1 },
-        { month: "Pkl 15.00 - 18.00", revenue: 0, orders: 0 },
-        { month: "Pkl 18.00 - 21.00", revenue: 1299000, orders: 1, isPeak: true },
-      ],
-      paymentMethodShare: [
-        { name: "DOKU Payment Gateway", percentage: 67, amount: 2598000 },
-        { name: "Direct Bank Transfer", percentage: 33, amount: 1299000 },
-      ],
-      topProducts: [
-        { name: "Javas Fireman Clasp", sold: 2, revenue: 2598000 },
-        { name: "Phoenix Fireman Clasp", sold: 1, revenue: 1299000 },
-      ],
-    },
-    "7_hari": {
-      shortName: "7 Hari Terakhir",
-      fullName: "7 Hari Terakhir (11 - 17 Nov 2026)",
-      grossRevenue: 23382000,
-      growthText: "+8.6% vs 7 hari sebelumnya",
-      avgOrderValue: 1299000,
-      successfulOrdersCount: 18,
-      conversionRate: 94.7,
-      chartSubtitle: "11 - 17 November 2026 • Analisis Volume Penjualan Harian",
-      monthlyTrend: [
-        { month: "11 Nov 2026", revenue: 2598000, orders: 2 },
-        { month: "12 Nov 2026", revenue: 3897000, orders: 3 },
-        { month: "13 Nov 2026", revenue: 2598000, orders: 2 },
-        { month: "14 Nov 2026", revenue: 5196000, orders: 4 },
-        { month: "15 Nov 2026", revenue: 3897000, orders: 3 },
-        { month: "16 Nov 2026", revenue: 5196000, orders: 4, isPeak: true },
-      ],
-      paymentMethodShare: [
-        { name: "DOKU Payment Gateway", percentage: 74, amount: 17302680 },
-        { name: "Direct Bank Transfer", percentage: 26, amount: 6079320 },
-      ],
-      topProducts: [
-        { name: "Javas Fireman Clasp", sold: 7, revenue: 9093000 },
-        { name: "Phoenix Fireman Clasp", sold: 6, revenue: 8994000 },
-        { name: "Urban Wide Signature", sold: 3, revenue: 3597000 },
-        { name: "Green Javas Fireman", sold: 2, revenue: 2598000 },
-      ],
-    },
-    bulan_ini: {
-      shortName: "Bulan Ini (November 2026)",
-      fullName: "Bulan Ini — November 2026",
-      grossRevenue: 55857000,
-      growthText: "+14.2% vs periode bulan lalu",
-      avgOrderValue: 1269477,
-      successfulOrdersCount: 44,
-      conversionRate: 93.6,
-      chartSubtitle: "November 2026 • Analisis Pertumbuhan Volume Penjualan Mingguan",
-      monthlyTrend: [
-        { month: "Minggu 1 (1-7 Nov)", revenue: 12500000, orders: 10 },
-        { month: "Minggu 2 (8-14 Nov)", revenue: 16200000, orders: 13 },
-        { month: "Minggu 3 (15-21 Nov)", revenue: 18400000, orders: 14, isPeak: true },
-        { month: "Minggu 4 (22-28 Nov)", revenue: 8757000, orders: 7 },
-      ],
-      paymentMethodShare: [
-        { name: "DOKU Payment Gateway", percentage: 71, amount: 39658470 },
-        { name: "Direct Bank Transfer", percentage: 29, amount: 16198530 },
-      ],
-      topProducts: [
-        { name: "Javas Fireman Clasp", sold: 17, revenue: 22083000 },
-        { name: "Phoenix Fireman Clasp", sold: 13, revenue: 19487000 },
-        { name: "Urban Wide Signature", sold: 9, revenue: 10791000 },
-        { name: "Green Javas Fireman", sold: 5, revenue: 6495000 },
-      ],
-    },
-    semua: {
-      shortName: "Semua Data (Semester II 2026)",
-      fullName: "Semua Data — Semester II 2026",
-      grossRevenue: baseFin.grossRevenue,
-      growthText: "+18.4% bulan ini",
-      avgOrderValue: baseFin.avgOrderValue,
-      successfulOrdersCount: baseFin.successfulOrdersCount,
-      conversionRate: baseFin.conversionRate,
-      chartSubtitle: "Semester II 2026 • Analisis Pertumbuhan Volume Penjualan",
-      monthlyTrend: baseFin.monthlyTrend.map((m) => ({
-        ...m,
-        isPeak: m.month === "Okt",
-      })),
-      paymentMethodShare: baseFin.paymentMethodShare,
-      topProducts: baseFin.topProducts,
-    },
-  };
-
+  const periodOptions = stats.financials.byPeriod;
   const currentData = periodOptions[selectedPeriod];
 
   // ─────────────────────────────────────────────────────────────────────────────
@@ -352,7 +239,7 @@ function AdminDashboard() {
     csvContent += "PRODUK TERLARIS (TOP SELLING)\r\n";
     csvContent += "Peringkat,Nama Produk,Unit Terjual,Kontribusi Omset,Pangsa (%)\r\n";
     currentData.topProducts.forEach((p, idx) => {
-      const pct = Math.round((p.revenue / currentData.grossRevenue) * 100);
+      const pct = currentData.grossRevenue > 0 ? Math.round((p.revenue / currentData.grossRevenue) * 100) : 0;
       csvContent += `#${idx + 1},${p.name},${p.sold} unit,"Rp ${p.revenue.toLocaleString("id-ID")}",${pct}%\r\n`;
     });
 

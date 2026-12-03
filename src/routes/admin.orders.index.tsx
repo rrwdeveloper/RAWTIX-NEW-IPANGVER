@@ -191,11 +191,11 @@ function AdminOrdersPage() {
     cancelled: 0,
   };
   const metrics = data?.metrics || {
-    totalRevenue: 48500000,
+    totalRevenue: 0,
     pendingCount: counts.pending,
-    pendingAmount: 4250000,
+    pendingAmount: 0,
     needToShipCount: counts.paid + counts.processing,
-    successRate: "96.8",
+    successRate: "0.0",
     cancelledCount: counts.cancelled,
   };
   const availablePaymentMethods = data?.availablePaymentMethods || [];
@@ -528,9 +528,8 @@ ${order.order_items.map((it) => `- ${it.quantity}x ${it.product_name} (${it.size
               <div className="text-xl font-bold font-mono text-white tracking-tight">
                 Rp {metrics.totalRevenue.toLocaleString("id-ID")}
               </div>
-              <div className="text-[11px] text-emerald-400 mt-1 flex items-center gap-1 font-medium">
-                <span>↑ 18.2%</span>{" "}
-                <span className="text-[#6B7280]">dibandingkan bulan lalu</span>
+              <div className="text-[11px] text-[#9CA3AF] mt-1">
+                {metrics.totalRevenue > 0 ? "Dari pesanan lunas & selesai" : "Belum ada transaksi lunas"}
               </div>
             </div>
           </div>
